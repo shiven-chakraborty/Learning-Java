@@ -1,10 +1,13 @@
 import java.util.Scanner;
 
-public class Bankacc {
-    public static void main(String[] args) {
+public class Bankacc 
+{
+    public static void main(String[] args) 
+    {
         Scanner sc = new Scanner(System.in);
         int savedAcc = 12345;
         int balance = 10000;
+
 
         System.out.print("Enter account number: ");
         int acc = sc.nextInt();
@@ -14,13 +17,18 @@ public class Bankacc {
             System.out.println("Invalid account number");
         } 
         else 
+    {
+        while (true)
         {
             System.out.println("1. Deposit");
             System.out.println("2. Withdraw");
+            System.out.println("3. Balance");
+            System.out.println("4. Exit");
             System.out.print("Enter choice: ");
             int choice = sc.nextInt();
 
-            switch (choice) {
+            switch (choice) 
+            {
                 case 1 ->                     
                 {
                         System.out.print("Enter amount: ");
@@ -42,10 +50,26 @@ public class Bankacc {
                             System.out.println("Balance: " + balance);
                         }                          
                 }
-                default -> System.out.println("Invalid choice");
+                case 3 ->
+                {
+                        System.out.println("The balance is: " + balance);
+                }
+                case 4 -> 
+                {
+                        System.out.println("Thank you for using the program");
+                        return;
+                        
+                }
+                default -> 
+                {       
+                        System.out.println("Invalid choice");
+                }
             }
         }
+    }
 
-        sc.close();
+    sc.close();
     }
 }
+
+/*calculator with signs*/
